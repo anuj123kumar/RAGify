@@ -1,4 +1,4 @@
-package com.ai.RAGify.pojo;
+package com.ai.RAGify.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

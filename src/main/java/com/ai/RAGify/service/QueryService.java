@@ -1,9 +1,8 @@
 package com.ai.RAGify.service;
 
-import com.ai.RAGify.model.Document;
 import com.ai.RAGify.model.DocumentChunk;
 import com.ai.RAGify.model.QueryLog;
-import com.ai.RAGify.pojo.QueryResult;
+import com.ai.RAGify.dto.QueryResult;
 import com.ai.RAGify.repository.DocumentChunkRepository;
 import com.ai.RAGify.repository.QueryLogRepository;
 import dev.langchain4j.data.embedding.Embedding;

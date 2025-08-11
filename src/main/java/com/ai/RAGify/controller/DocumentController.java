@@ -1,5 +1,6 @@
 package com.ai.RAGify.controller;
 
+import com.ai.RAGify.dto.UploadRequest;
 import com.ai.RAGify.model.Document;
 import com.ai.RAGify.service.DocumentService;
 import lombok.RequiredArgsConstructor;
@@ -18,9 +19,7 @@ public class DocumentController {
     private final DocumentService documentService;
 
     @PostMapping("/upload")
-    public ResponseEntity<Document> uploadDocument(
-            @RequestParam("file") MultipartFile file,
-            @RequestParam("title") String title){
+    public ResponseEntity<Document> uploadDocument(@RequestParam("file") MultipartFile file, @RequestParam String title){
         Document document = documentService.uploadDocument(file,title);
         return ResponseEntity.status(HttpStatus.CREATED).body(document);
     }

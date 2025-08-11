@@ -1,5 +1,6 @@
 package com.ai.RAGify.model;
 
+import com.ai.RAGify.enums.DocumentType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -40,8 +41,7 @@ public class Document {
     @Column
     private String processingError;
 
+    @Column
+    private Long uploadedBy;
 
-    public enum DocumentType {
-        PDF, MARKDOWN, CSV, TEXT
-    }
 }

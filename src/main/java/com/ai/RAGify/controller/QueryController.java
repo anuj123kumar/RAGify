@@ -1,6 +1,6 @@
 package com.ai.RAGify.controller;
 
-import com.ai.RAGify.pojo.QueryResult;
+import com.ai.RAGify.dto.QueryResult;
 import com.ai.RAGify.service.QueryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

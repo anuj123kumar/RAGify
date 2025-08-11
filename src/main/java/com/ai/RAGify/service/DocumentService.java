@@ -1,5 +1,6 @@
 package com.ai.RAGify.service;
 
+import com.ai.RAGify.enums.DocumentType;
 import com.ai.RAGify.model.Document;
 import com.ai.RAGify.model.DocumentChunk;
 import com.ai.RAGify.repository.DocumentChunkRepository;
@@ -37,7 +38,7 @@ public class DocumentService {
     public Document uploadDocument(MultipartFile file, String title) {
         try {
             log.info("uploading is in process.....");
-            Document.DocumentType documentType = determineDocumentType(file.getOriginalFilename());
+            DocumentType documentType = determineDocumentType(file.getOriginalFilename());
             String content = extractContentFromDocument(file,documentType);
             Document document = Document.builder()
                     .title(title)
@@ -62,24 +63,24 @@ public class DocumentService {
     }
 
 
-    private Document.DocumentType determineDocumentType(String fileName) {
+    private DocumentType determineDocumentType(String fileName) {
         if (fileName == null) {
-            return Document.DocumentType.TEXT;
+            return DocumentType.TEXT;
         }
 
         String lowercaseFilename = fileName.toLowerCase();
         if (lowercaseFilename.endsWith(".pdf")) {
-            return Document.DocumentType.PDF;
+            return DocumentType.PDF;
         } else if (lowercaseFilename.endsWith(".md")) {
-            return Document.DocumentType.MARKDOWN;
+            return DocumentType.MARKDOWN;
         } else if (lowercaseFilename.endsWith(".csv")) {
-            return Document.DocumentType.CSV;
+            return DocumentType.CSV;
         } else {
-            return Document.DocumentType.TEXT;
+            return DocumentType.TEXT;
         }
     }
 
-    private String extractContentFromDocument(MultipartFile file, Document.DocumentType documentType) throws IOException{
+    private String extractContentFromDocument(MultipartFile file, DocumentType documentType) throws IOException{
         switch (documentType) {
             case PDF:
                 try (PDDocument pdDocument = PDDocument.load(file.getInputStream())) {
