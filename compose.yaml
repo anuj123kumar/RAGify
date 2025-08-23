@@ -1,44 +1,37 @@
 services:
   pg_vector:
-    image: 'pgvector/pgvector:pg16'
+    container_name: pg_vector
+    image: pgvector/pgvector:pg16
     ports:
-      - "5433:5432"
-    restart: always
-    container_name: rag_db
+      - "5432:5432"
     environment:
-      - 'POSTGRES_DB=pgVectorDB'
-      - 'POSTGRES_PASSWORD=postgres'
-      - 'POSTGRES_USER=postgres'
-    labels:
-      - "org.springframework.boot.service-connection=postgres"
-
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
     volumes:
       - postgres-data:/var/lib/postgresql/data
+      - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+    networks:
+      - app-network
 
-
-  rag-service:
-    container_name: rag
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: anuj0010/rag-service:latest
+  app:
+    build: .
+    container_name: ragify-app
+    ports:
+      - "8082:8082"
     depends_on:
       - pg_vector
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://pg_vector:5432/pgVectorDB
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://pg_vector:5432/postgres
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=postgres
       - OPENAI_API_KEY=${OPENAI_API_KEY}
-    ports:
-      - "8082:8080"
     networks:
-      - rag-net
-    restart: on-failure
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
 
 volumes:
   postgres-data:
-
-
-networks:
-  rag-net:
-    driver: bridge

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/document")
+@RequestMapping("/rag/document")
 @RequiredArgsConstructor
 public class DocumentController {
     private final DocumentService documentService;
